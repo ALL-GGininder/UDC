@@ -1,0 +1,30 @@
+.venv/
+__pycache__/
+.pytest_cache/
+
+# 只給這台電腦看的筆記與設定
+/CLAUDE.local.md
+/.claude/settings.local.json
+
+# 真實的影片與側錄只留在本機；自己產生的測試檔放 tests/fixtures/
+# 記錄器的副檔名常是大寫，Linux 又分大小寫，所以兩種都寫
+*.[mM][pP]4
+*.[tT][sS]
+*.[mM][oO][vV]
+*.[pP][cC][aA][pP]
+*.[pP][cC][aA][pP][nN][gG]
+!**/tests/fixtures/**
+/captures/
+/samples/
+
+# 簽章用的金鑰不能公開
+*.jks
+*.keystore
+keystore.properties
+
+# 建置的結果
+target/
+build/
+.gradle/
+.kotlin/
+local.properties

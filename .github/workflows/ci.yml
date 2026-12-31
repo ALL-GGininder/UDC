@@ -1,0 +1,57 @@
+# 每個 PR 和 main 的每次推送都會跑。說明在 docs/dev/開發.md 的「CI」。
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # 同一個 PR 只留最新的一次；main 每一次都跑完
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  PYTHONIOENCODING: utf-8
+
+jobs:
+  docs:
+    name: 文件
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7 # 這個 repo 用 SHA-256，舊版不一定能取出
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: 3.14.11
+      - name: 安裝鎖定版本的套件
+        # 「:all: 」裡的冒號會被當成 YAML 的鍵，所以寫成多行的形式
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary :all: -r requirements.lock
+      - name: 連結與修改記錄
+        run: python -m pytest -q tests
+
+  passed:
+    # 要設定「合併前一定要通過」時，只要選這一項。新增的項目都要放進 needs
+    name: CI 通過
+    if: always()
+    needs: [docs]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: 每一項都要成功
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.key)：\(.value.result)"' <<< "$RESULTS"
+          jq -e 'all(to_entries[]; .value.result == "success")' <<< "$RESULTS" > /dev/null
