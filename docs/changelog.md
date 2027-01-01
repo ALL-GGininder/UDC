@@ -22,10 +22,10 @@ grep -rn "關鍵字" docs --include="changelog*.md"
 
 ### 給 `elvischen0226-sudo`：Caper S5+ 的檔名和規格書不同
 
-- 前後鏡頭的尾碼是 `AA`／`AB`，不是 `F`／`R`；照規格書 §2.4 的範例會全部判斷成 `Unknown`。錄影檔是 TS。
-- 先不要照規格書的範例寫前後鏡頭的判斷，以[實測紀錄](devices/Caper%20S5+%20協定實測紀錄.md)為準。
+- 檔名尾碼是 `AA`／`AB`，不是 `F`／`R`；照規格書 §2.4 的範例會全部判斷成 `Unknown`。錄影檔是 TS。
+- 先不要寫死前後鏡頭的判斷：`AA` 是前鏡頭、這台是 Caper S5+ 都還是推定，見[實測紀錄](devices/Caper%20S5+%20協定實測紀錄.md)。
 
-完成條件：規格書寫回實測結果，併入 `main`。
+完成條件：確認機型和鏡頭之後，規格書 §2.4 的 `front_rule`、`rear_rule` 改好，併入 `main`。
 
 ### 給 `elvischen0226-sudo` 和 DreamOver9183：開始寫程式之前要決定的事
 
@@ -42,7 +42,7 @@ grep -rn "關鍵字" docs --include="changelog*.md"
 
 - 新增[實測紀錄](devices/Caper%20S5+%20協定實測紀錄.md)。測完 `V05`，`V04` 和 `V09` 測了一部分；規格書沒有改，建議的修正列在紀錄裡。
 - TS 裡有一條沒有登記在 PMT 的資料（PID `0x300`），remux 時要略過。
-- 沒做完：Wi-Fi 的項目都還沒測；`AA` 是前鏡頭只是推定；沒有斷電截斷的樣本。
+- 沒做完：Wi-Fi 的項目都還沒測；機型和 `AA` 是前鏡頭都只是推定；還沒有任何樣本檔。
 
 ### 2027-01-01｜DreamOver9183｜建立協作規則，和 AnvilKit 同一套
 
