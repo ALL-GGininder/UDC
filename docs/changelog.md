@@ -20,6 +20,13 @@ grep -rn "關鍵字" docs --include="changelog*.md"
 
 完成條件：看過，clone 得下來，對規則沒有意見。
 
+### 給 `elvischen0226-sudo`：Caper S5+ 的檔名和規格書不同
+
+- 前後鏡頭的尾碼是 `AA`／`AB`，不是 `F`／`R`；照規格書 §2.4 的範例會全部判斷成 `Unknown`。錄影檔是 TS。
+- 先不要照規格書的範例寫前後鏡頭的判斷，以[實測紀錄](devices/Caper%20S5+%20協定實測紀錄.md)為準。
+
+完成條件：規格書寫回實測結果，併入 `main`。
+
 ### 給 `elvischen0226-sudo` 和 DreamOver9183：開始寫程式之前要決定的事
 
 1. **分工**：誰做 Rust core、誰做 App。Phase 0 要用 Caper S5+，由持有的人做。
@@ -30,6 +37,12 @@ grep -rn "關鍵字" docs --include="changelog*.md"
 完成條件：都有結論，寫進對應的文件。
 
 ## 修改記錄
+
+### 2027-01-01｜DreamOver9183｜Caper S5+ 實測紀錄：USB 的部分
+
+- 新增[實測紀錄](devices/Caper%20S5+%20協定實測紀錄.md)。測完 `V05`，`V04` 和 `V09` 測了一部分；規格書沒有改，建議的修正列在紀錄裡。
+- TS 裡有一條沒有登記在 PMT 的資料（PID `0x300`），remux 時要略過。
+- 沒做完：Wi-Fi 的項目都還沒測；`AA` 是前鏡頭只是推定；沒有斷電截斷的樣本。
 
 ### 2027-01-01｜DreamOver9183｜建立協作規則，和 AnvilKit 同一套
 
